@@ -43,5 +43,32 @@
     "titulo": "Apertura del repositorio digital Aquiseguimos",
     "resumen": "Registro inicial de la arquitectura conceptual y los principios operativos del portal.",
     "contenido": "Aquiseguimos inicia como un archivo abierto estructurado bajo tres ejes: Propósito All, Alcance Open e Identidad Collective. Este espacio documentará ensayos, bitácoras técnicas y líneas de investigación en curso."
+  },
+  {
+    "id": "07",
+    "procedencia": "Aporte Situado",
+    "categoria": "ia",
+    "titulo": "La 'línea azul' del GPS vs. la calle sin pavimentar",
+    "formulacion_abierta": "Metáfora sobre cómo los algoritmos de navegación privilegian corredores funcionales e ignoran calles de terracería o secundarias. Hipótesis en construcción: el ahorro de energía mental al seguir la ruta sugerida reduce el conocimiento directo del propio barrio.",
+    "trazabilidad": "Observación situada del Episodio 2 en @Rutas de la recuperación (pantalla de teléfono frente a calle lateral sin pavimentar).",
+    "estado_epistemico": "hipotesis_en_construccion"
+  },
+  {
+    "id": "08",
+    "procedencia": "Aporte Situado",
+    "categoria": "sociedad",
+    "titulo": "Fricción material asimétrica de 'la nube'",
+    "formulacion_abierta": "Observación crítica contra la idea de un mundo digital inmaterial: el código depende de cables submarinos, centros de datos que consumen agua, antenas en azoteas sin repellar y periferias en abandono. Pregunta quién carga con el costo físico de la conectividad.",
+    "trazabilidad": "Observación territorial del Episodio 3 en @Rutas de la recuperación.",
+    "estado_epistemico": "hipotesis_en_construccion"
+  },
+  {
+    "id": "09",
+    "procedencia": "Síntesis Cocreada",
+    "categoria": "pensamiento",
+    "titulo": "Umbral entre lectura crítica y guion cerrado",
+    "formulacion_abierta": "Hipótesis de trabajo: mientras la trama cerrada fija un único significado absoluto sobre un grafiti o una antena, la geografía crítica mantiene abierta su historia material y social. Mirar quién construyó y habita el espacio evita quedar atrapado en una sola lectura.",
+    "trazabilidad": "Síntesis dialogada entre el Guion Maestro y la revisión estructural del Episodio 5.",
+    "estado_epistemico": "hipotesis_en_construccion"
   }
 ]

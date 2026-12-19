@@ -2,7 +2,6 @@ const archivoUrl = new URL("archivo.json", document.currentScript.src);
 
 document.addEventListener("DOMContentLoaded", async () => {
   const contenedor = document.getElementById("lista-publicaciones");
-  const filtroBarra = document.getElementById("barra-filtros");
   if (!contenedor) return;
 
   try {
@@ -11,55 +10,62 @@ document.addEventListener("DOMContentLoaded", async () => {
       throw new Error(`HTTP ${respuesta.status} al solicitar ${respuesta.url}`);
     }
     const entradas = await respuesta.json();
-
-    // Leer si hay una categoría seleccionada en la URL (ej. ?cat=sociedad)
-    const params = new URLSearchParams(window.location.search);
-    const categoriaActiva = params.get("cat") || "todas";
-
-    // Renderizar barra de filtros rápidos
-    const categorias = [
-      { id: "todas", nombre: "Todas" },
-      { id: "pensamiento", nombre: "01. Pensamiento" },
-      { id: "ciencia", nombre: "02. Ciencia" },
-      { id: "sociedad", nombre: "03. Sociedad" },
-      { id: "ia", nombre: "04. IA" },
-      { id: "proyectos", nombre: "05. Proyectos" },
-      { id: "documentos", nombre: "06. Documentos" }
-    ];
-
-    if (filtroBarra) {
-      filtroBarra.innerHTML = categorias
-        .map(cat => {
-          const activa = cat.id === categoriaActiva ? "style='font-weight:bold; text-decoration:underline;'" : "";
-          const url = cat.id === "todas" ? "publicaciones.html" : `publicaciones.html?cat=${cat.id}`;
-          return `<a href="${url}" ${activa}>${cat.nombre}</a>`;
-        })
-        .join(" · ");
+    if (!Array.isArray(entradas)) {
+      throw new Error("archivo.json debe contener una lista de registros.");
     }
 
-    // Filtrar entradas
-    const filtradas = categoriaActiva === "todas"
-      ? entradas
-      : entradas.filter(item => item.categoria_id === categoriaActiva);
+    const dimensiones = [
+      { id: "pensamiento", nombre: "01. Pensamiento" },
+      { id: "ciencia", nombre: "02. Ciencia" },
+      { id: "sociedad", nombre: "03. Sociedad y cultura" },
+      { id: "ia", nombre: "04. Inteligencia artificial" },
+      { id: "proyectos", nombre: "05. Proyectos e iniciativas" },
+      { id: "documentos", nombre: "06. Documentos" }
+    ];
+    const grupos = new Map(dimensiones.map(dimension => [dimension.id, {
+      nombre: dimension.nombre,
+      entradas: []
+    }]));
 
-    // Dibujar en pantalla
-    if (filtradas.length === 0) {
-      contenedor.innerHTML = `<p>No hay registros archivados en esta categoría todavía.</p>`;
+    for (const entrada of entradas) {
+      const dimensionId = entrada.categoria ?? entrada.categoria_id ?? "sin-categoria";
+      if (!grupos.has(dimensionId)) {
+        grupos.set(dimensionId, {
+          nombre: entrada.categoria_nombre ?? dimensionId,
+          entradas: []
+        });
+      }
+      grupos.get(dimensionId).entradas.push(entrada);
+    }
+
+    const fragmento = document.createDocumentFragment();
+    for (const [dimensionId, grupo] of grupos) {
+      if (grupo.entradas.length === 0) continue;
+
+      const seccion = document.createElement("section");
+      seccion.className = "indice-dimension";
+      const tituloDimension = document.createElement("h2");
+      tituloDimension.id = `dimension-${dimensionId}`;
+      tituloDimension.textContent = grupo.nombre;
+      const lista = document.createElement("ul");
+      lista.className = "indice-registros";
+
+      for (const entrada of grupo.entradas) {
+        const elemento = document.createElement("li");
+        elemento.textContent = entrada.titulo ?? `Registro ${entrada.id}`;
+        lista.append(elemento);
+      }
+
+      seccion.append(tituloDimension, lista);
+      fragmento.append(seccion);
+    }
+
+    if (fragmento.childNodes.length === 0) {
+      contenedor.textContent = "Todavía no hay registros en el archivo.";
       return;
     }
 
-    contenedor.innerHTML = filtradas
-      .map(item => `
-        <article style="margin-bottom: 3rem;">
-          <span class="meta">${item.fecha} · ${item.categoria_nombre} · ID ${item.id}</span>
-          <h2>${item.titulo}</h2>
-          <p class="lead" style="font-size: 1.1rem; color: var(--texto-secundario);">${item.resumen}</p>
-          <p>${item.contenido}</p>
-          <hr>
-        </article>
-      `)
-      .join("");
-
+    contenedor.replaceChildren(fragmento);
   } catch (error) {
     console.error("No se pudo cargar archivo.json:", error);
     contenedor.textContent = window.location.protocol === "file:"
