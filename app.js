@@ -1,10 +1,15 @@
+const archivoUrl = new URL("archivo.json", document.currentScript.src);
+
 document.addEventListener("DOMContentLoaded", async () => {
   const contenedor = document.getElementById("lista-publicaciones");
   const filtroBarra = document.getElementById("barra-filtros");
   if (!contenedor) return;
 
   try {
-    const respuesta = await fetch("archivo.json");
+    const respuesta = await fetch(archivoUrl);
+    if (!respuesta.ok) {
+      throw new Error(`HTTP ${respuesta.status} al solicitar ${respuesta.url}`);
+    }
     const entradas = await respuesta.json();
 
     // Leer si hay una categoría seleccionada en la URL (ej. ?cat=sociedad)
@@ -56,6 +61,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       .join("");
 
   } catch (error) {
-    contenedor.innerHTML = `<p>Error al cargar el archivo digital. Verifica que archivo.json esté en la raíz.</p>`;
+    console.error("No se pudo cargar archivo.json:", error);
+    contenedor.textContent = window.location.protocol === "file:"
+      ? "El navegador bloquea la lectura de archivo.json al abrir la página como archivo local. Abre el sitio mediante un servidor web."
+      : `No se pudo cargar archivo.json. ${error instanceof Error ? error.message : String(error)}`;
   }
 });
