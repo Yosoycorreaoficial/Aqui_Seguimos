@@ -1,5 +1,24 @@
 [
   {
+    "id": "005",
+    "fecha": "2026-12-19",
+    "categoria_id": "sociedad",
+    "categoria_nombre": "03. Sociedad y cultura",
+    "titulo": "Cartografía de la ruptura, túneles de tiempo y nodos de cuidado (Caso Orizaba)",
+    "resumen": "Notas situadas sobre cómo el desarraigo, la precariedad laboral semanal y las redes comunitarias en un mercado local reconfiguran los mapas mentales fuera de la mediación digital.",
+    "contenido": "<p><strong>Procedencia:</strong> Aporte situado y observación narrativa.</p><p>Cuando la geografía de la percepción se baja al terreno de la precariedad cotidiana, los conceptos abstractos de nodo, borde o refugio adquieren peso físico:</p><ul class='clean-list'><li><strong>Cartografía de la ruptura:</strong> Tras una expulsión o desarraigo, la vivienda familiar deja de operar como centro de seguridad y se transforma en un borde infranqueable que obliga a redibujar toda la ciudad desde cero.</li><li><strong>Túneles de tiempo:</strong> El mapa mental no solo se fragmenta por el espacio, sino por el calendario laboral. Tener actividad de viernes a domingo traza rutas claras, mientras que de lunes a jueves la falta de ingresos diluye la legibilidad del entorno en incertidumbre.</li><li><strong>El mercado como nodo de resistencia:</strong> Ante la ausencia de capital o techo fijo, el mercado local funciona como ancla territorial y afectiva. El trabajo físico cotidiano (cargar mandados) y la reciprocidad comunitaria (un desayuno compartido o una propina) sostienen una cartografía propia basada en la autonomía y la dignidad.</li></ul>"
+  },
+  {
+    "id": "004",
+    "fecha": "2026-12-19",
+    "categoria_id": "ia",
+    "categoria_nombre": "04. Inteligencia artificial",
+    "titulo": "Túneles de eficiencia y mutación digital de la legibilidad urbana",
+    "resumen": "Hipótesis cocreada sobre cómo los sistemas de navegación y recomendación algorítmica atrofian el mapa mental colectivo al sustituir el recorrido vivido por rutas de cero fricción.",
+    "contenido": "<p><strong>Procedencia:</strong> Síntesis cocreada (cruce entre urbanismo perceptivo y análisis de GeoIA).</p><p>Al cruzar los cinco elementos urbanos de Kevin Lynch (sendas, bordes, barrios, nodos e hitos) con las plataformas actuales de geolocalización y recomendación, emergen tres preguntas abiertas sobre nuestra soberanía cognitiva:</p><ul class='clean-list'><li><strong>Túneles de eficiencia (Zero-Friction UX):</strong> Al delegar el desplazamiento a rutas optimizadas puerta a puerta, el mapa mental se reduce a islas de destino desconectadas con vacíos intermedios que nunca llegamos a habitar ni reconocer.</li><li><strong>Invisibilidad de hitos locales:</strong> En la ciudad híbrida, un punto de referencia comunitario sin presencia en bases de datos digitales corre el riesgo de desaparecer de la navegación cotidiana.</li><li><strong>Automatización de la topofobia:</strong> Los mapas de calor y alertas algorítmicas median qué zonas evitamos antes siquiera de caminarlas, sustituyendo la experiencia directa del cuerpo situado por una etiqueta estadística.</li></ul>"
+  },
+
+  {
     "id": "003",
     "fecha": "2026-12-19",
     "categoria_id": "ia",
