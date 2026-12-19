@@ -1,0 +1,20 @@
+[
+  {
+    "id": "002",
+    "fecha": "2026-12-19",
+    "categoria_id": "sociedad",
+    "categoria_nombre": "03. Sociedad y cultura",
+    "titulo": "Cartografía de los espacios cotidianos y percepción urbana",
+    "resumen": "Notas iniciales sobre cómo los trayectos diarios y las marcas en el espacio público configuran mapas mentales colectivos.",
+    "contenido": "El espacio urbano no es un contenedor neutro. Cada recorrido diario sedimenta capas de significado, memoria y vigilancia que transforman la experiencia física del territorio en una estructura habitable o excluyente."
+  },
+  {
+    "id": "001",
+    "fecha": "2026-12-18",
+    "categoria_id": "proyectos",
+    "categoria_nombre": "05. Proyectos e iniciativas",
+    "titulo": "Apertura del repositorio digital Aquiseguimos",
+    "resumen": "Registro inicial de la arquitectura conceptual y los principios operativos del portal.",
+    "contenido": "Aquiseguimos inicia como un archivo abierto estructurado bajo tres ejes: Propósito All, Alcance Open e Identidad Collective. Este espacio documentará ensayos, bitácoras técnicas y líneas de investigación en curso."
+  }
+]
